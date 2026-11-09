@@ -3,7 +3,16 @@ name = "ipcv-final-project"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "matplotlib>=3.11.2",
     "numpy>=2.5.4",
     "opencv-python>=5.0.0.93",
+    "pandas>=3.1.1",
+    "roboflow>=1.7.3",
+    "scikit-learn>=1.9.1",
     "ultralytics>=8.4.208",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
 ]
