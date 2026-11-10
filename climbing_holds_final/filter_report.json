@@ -1,0 +1,27 @@
+{
+  "source": "C:\\Users\\ailen\\ncsu-classes\\ipcv-final-project\\climbing_holds_final_missing",
+  "rule": "Include image only when its matching label exists and is nonempty",
+  "splits": [
+    {
+      "split": "train",
+      "source_images": 681,
+      "included": 331,
+      "excluded_empty": 350,
+      "excluded_missing": 0
+    },
+    {
+      "split": "valid",
+      "source_images": 145,
+      "included": 82,
+      "excluded_empty": 63,
+      "excluded_missing": 0
+    },
+    {
+      "split": "test",
+      "source_images": 143,
+      "included": 88,
+      "excluded_empty": 55,
+      "excluded_missing": 0
+    }
+  ]
+}
