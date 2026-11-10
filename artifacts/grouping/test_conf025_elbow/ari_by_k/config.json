@@ -1,0 +1,17 @@
+{
+  "k_max": 8,
+  "random_state": 42,
+  "n_init": 10,
+  "methods": [
+    "rgb",
+    "lab"
+  ],
+  "elbow_min_strength": 0.025,
+  "center_crop_fraction": 0.5,
+  "saturation_mask": true,
+  "saturation_threshold": 60,
+  "min_mask_pixels": 5,
+  "lab_encoding": "float32 conventional Lab",
+  "labels_sha256": "53406be19bb74902a030c74a5be2b5636202657c1216d64598552e6176a16c7e",
+  "purpose": "Ground-truth diagnostic; best-candidate ARI is an oracle result"
+}
