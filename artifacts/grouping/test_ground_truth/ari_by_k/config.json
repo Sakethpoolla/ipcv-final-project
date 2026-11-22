@@ -1,0 +1,21 @@
+{
+  "k_max": 20,
+  "random_state": 42,
+  "n_init": 10,
+  "methods": [
+    "rgb",
+    "lab",
+    "circular_hsv"
+  ],
+  "elbow_min_strength": 0.05,
+  "center_crop_fraction": 0.5,
+  "saturation_mask": true,
+  "saturation_threshold": 60,
+  "min_mask_pixels": 5,
+  "lab_encoding": "float32 conventional Lab",
+  "scope": "fixed_annotated_boxes",
+  "labels_path": "C:\\Users\\ailen\\ncsu-classes\\ipcv-final-project\\route_labels.csv",
+  "annotated_image_dir": "C:\\Users\\ailen\\ncsu-classes\\ipcv-final-project\\ground-truth\\route_subset",
+  "labels_sha256": "53406be19bb74902a030c74a5be2b5636202657c1216d64598552e6176a16c7e",
+  "purpose": "Ground-truth diagnostic; best-candidate ARI is an oracle result"
+}

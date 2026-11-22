@@ -1,0 +1,28 @@
+{
+  "k_selection": "elbow",
+  "k_max": 20,
+  "elbow_min_strength": 0.05,
+  "fallback_k": 1,
+  "random_state": 42,
+  "n_init": 10,
+  "methods": [
+    "rgb",
+    "lab",
+    "circular_hsv"
+  ],
+  "center_crop_fraction": 0.5,
+  "saturation_mask": true,
+  "saturation_threshold": 60,
+  "min_mask_pixels": 5,
+  "lab_encoding": "float32 conventional Lab",
+  "detection_manifest": {
+    "checkpoint": "C:\\Users\\ailen\\ncsu-classes\\ipcv-final-project\\runs\\climbing_holds\\yolov8n_training\\weights\\best.pt",
+    "checkpoint_sha256": "c23664aedb745fc3e7fe694e219a300299b0a1d57638a01d618e1ed0911b704c",
+    "image_dir": "C:\\Users\\ailen\\ncsu-classes\\ipcv-final-project\\ground-truth\\route_subset",
+    "confidence": 0.1,
+    "imgsz": 640,
+    "iou": 0.7,
+    "n_images": 14,
+    "n_holds": 694
+  }
+}
