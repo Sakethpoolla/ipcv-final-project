@@ -1,15 +1,16 @@
-"""Run settings shared by notebooks 02 and 03."""
+"""Run settings shared by notebooks 01, 02, and 03."""
 
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
 # Change these for a new detection and grouping run.
-RUN_NAME = 'test_personal_single'
-# IMAGE_DIR = ROOT / 'ground-truth/route_subset' # for testing with ground truth
-IMAGE_DIR = ROOT / 'personal-pics' # for testing with images we took, includes failure set
+RUN_NAME = 'test_ground_truth'
+IMAGE_DIR = ROOT / 'ground-truth/route_subset' # for testing with ground truth
+# IMAGE_DIR = ROOT / 'personal-pics' # for testing with images we took, includes failure set
 
-# Set a path to override the checkpoint recorded by notebook 01.
+# Existing checkpoint for notebook 01; also overrides its saved selection in notebook 02.
+# None uses DEFAULT_CHECKPOINT in notebook 01 and the saved selection/default in 02.
 CHECKPOINT_PATH = None
 DEFAULT_CHECKPOINT = ROOT / 'runs/climbing_holds/yolov8n_training/weights/best.pt'
 
@@ -17,7 +18,7 @@ ARTIFACTS = ROOT / 'artifacts'
 DETECTION_DIR = ARTIFACTS / 'detections' / RUN_NAME
 GROUPING_DIR = ARTIFACTS / 'grouping' / RUN_NAME
 
-# Detection settings
+# Shared training/validation/inference image size and detection settings
 CONFIDENCE = 0.15
 IMAGE_SIZE = 640
 IOU = 0.5

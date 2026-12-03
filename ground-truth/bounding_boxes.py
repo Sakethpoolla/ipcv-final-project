@@ -4,7 +4,7 @@ import os
 
 import cv2
 
-folder = "ground-truth/route_subset"
+folder = "./route_subset"
 rows_out = []
 
 for img_path in sorted(glob.glob(os.path.join(folder, "*.jpg"))):
@@ -33,7 +33,7 @@ for img_path in sorted(glob.glob(os.path.join(folder, "*.jpg"))):
         cv2.putText(img, str(i), (x1, max(y1 - 4, 12)),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
 
-    cv2.imwrite(os.path.join("ground-truth/numbered", name + "_numbered.jpg"), img)
+    cv2.imwrite(os.path.join("numbered", name + "_numbered.jpg"), img)
 
 with open("route_labels.csv", "w", newline="") as f:
     writer = csv.writer(f)
