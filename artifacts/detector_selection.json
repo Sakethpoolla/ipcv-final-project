@@ -1,8 +1,0 @@
-{
-  "checkpoint": "C:\\Users\\ailen\\ncsu-classes\\ipcv-final-project\\runs\\climbing_holds\\yolov8n_training\\weights\\best.pt",
-  "data_yaml": "C:\\Users\\ailen\\ncsu-classes\\ipcv-final-project\\climbing_holds_final\\data.yaml",
-  "imgsz": 640,
-  "trained_in_this_run": false,
-  "val_map50": 0.7196372694720469,
-  "val_map50_95": 0.3464035523523067
-}
