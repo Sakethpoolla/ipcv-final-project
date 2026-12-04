@@ -1,12 +1,79 @@
-Run `uv sync`
+# Project Summary
+This project aims to help colorblind climbers identify routes by detecting holds in climbing wall photos and grouping them by estimated color. Hover over a hold in the interactive viewer to outline the holds in its predicted group.
 
-Run the notebooks from the repository root using the project Python environment:
+Notebook 01 uses the local single-class `climbing_holds_final/` dataset to fine-tune and evaluate YOLOv8n. The project's dataset reference is [ClimbingHoldDetection on Roboflow](https://universe.roboflow.com/patrick-4jkja/climbingholddetection-5pem8).
 
-1. `01_train_detector.ipynb`: fine-tune YOLO, validate a selected checkpoint, and optionally evaluate the test split. Training is disabled by default; the existing `yolov8n_training-3/weights/best.pt` checkpoint is selected. Saves `artifacts/detector_selection.json` for the next notebook.
-2. `02_detect_holds.ipynb`: load that checkpoint (or the existing checkpoint fallback), detect holds, and export boxes, image hashes, settings, and overlays under `artifacts/detections/test_conf025/`. Select a new run name for another export; existing exports are protected from overwriting.
-3. `03_compare_route_grouping.ipynb`: compare RGB and CIELAB K-means using the same saved detections and pixel selection. Circular HSV is included alongside RGB and CIELAB. Saves assignments and evaluates grouping independently on annotated boxes from `route_labels.csv` and `ground-truth/route_subset/`. Prediction hold IDs are not annotation IDs, so annotated-box ARI is a grouping-only metric.
+# Setup and Run Instructions
+Install dependencies with `uv sync`
 
-Choose the checkpoint, detection threshold, elbow search settings, and preprocessing using validation examples before final test evaluation. Notebook 03 selects K per image and color representation with an automated elbow rule: maximum gap below the normalized inertia curve's endpoint chord, searching K=1 through 8 with the current settings and capped by the available data. Weak, flat, or insufficient curves fall back to K=1 and are flagged for review. It saves curves and selected K values under `artifacts/grouping/test_conf025_elbow_rgb_lab_hsv/`, preserving the earlier fixed-K results. RGB, CIELAB, and circular HSV use the same elbow rule but can select different K values. Use a new grouping output directory to preserve each experiment.
+Run the notebooks from the repository root using the project Python environment.
 
-`rock_climbing_detection.ipynb` remains the original exploratory notebook and is unchanged by this separation.
+Run `01_train_detector.ipynb` to validate a checkpoint and evaluate it on the test split by default. Set `RUN_TRAINING = True` to fine-tune YOLOv8n or `RUN_TEST = False` to skip test evaluation. This notebook is NOT required to run the following notebooks.
 
+Run `02_detect_holds.ipynb` to load a checkpoint, detect holds, and export boxes, image hashes, settings, and overlays to `artifacts/detections/<RUN_NAME>/`. Notebook 03 can reuse an existing detection export if the run name is the same.
+
+Run `03_compare_route_grouping.ipynb` to compare RGB, CIELAB, and circular HSV K-means on the same saved detections. It exports cluster assignments, overlays, and an interactive viewer, which can be used by opening `artifacts/grouping/<RUN_NAME>/route_viewer.html` in a browser. The viewer uses CIELAB by default. The notebook also evaluates grouping directly on the annotated boxes in `ground-truth/route_labels.csv` for images in `ground-truth/route_subset/`.
+
+### Configuring Runs
+The above notebooks have many parameters and variables that can be tuned. These can be adjusted inside `run_config.py`.
+
+By default, notebook 02 runs detection on the images in `ground-truth/route_subset`, and the run is called `test_ground_truth`.
+
+For a new run, edit `IMAGE_DIR` and `RUN_NAME` in `run_config.py`, then run notebooks 02 and 03 in order. Both reload the file when you run their setup cells. Notebook 02 writes to `artifacts/detections/<RUN_NAME>/`. Notebook 03 reads from that folder and writes to `artifacts/grouping/<RUN_NAME>/`.
+
+Notebook 02 will raise an error if its detection export folder already exists. Notebook 03 can rerun against the same detection export and overwrite files in its grouping output directory.
+
+The `DEFAULT_CHECKPOINT` in `run_config.py` is `runs/climbing_holds/yolov8n_training/weights/best.pt`, but you can also set a custom one using `CHECKPOINT_PATH`.
+
+# Results
+
+## Detector evaluation
+
+Both splits used the `best.pt` checkpoint. [Detection metrics CSV](results/metrics/detection_metrics.csv)
+
+| Split | mAP@0.50 | mAP@0.50–0.95 | Precision | Recall |
+| --- | ---: | ---: | ---: | ---: |
+| Validation | 0.7196 | 0.3464 | 0.775 | 0.651 |
+| Test | 0.7644 | 0.3738 | 0.741 | 0.717 |
+
+## Route grouping
+
+Detected-hold ARI scores grouped detections matched one-to-one to labeled boxes at IoU ≥ 0.50. Annotated-hold ARI uses the labeled boxes directly, skipping the detection notebook 02. Oracle ARI uses the best tested K per image based on the true labels. [Grouping metrics CSV](results/metrics/grouping_metrics.csv)
+
+| Evaluation | Color representation | Images | Mean holds | Mean selected K | Mean ARI | Mean oracle ARI |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Detected holds | Circular HSV | 14 | 31.36 | 3.43 | 0.4591 | — |
+| Detected holds | CIELAB | 14 | 31.36 | 4.36 | 0.6116 | — |
+| Detected holds | RGB | 14 | 31.36 | 4.50 | 0.3872 | — |
+| Annotated holds | Circular HSV | 14 | 27.07 | 3.29 | 0.4480 | 0.7433 |
+| Annotated holds | CIELAB | 14 | 27.07 | 4.50 | 0.6327 | 0.7461 |
+| Annotated holds | RGB | 14 | 27.07 | 4.36 | 0.4094 | 0.5234 |
+
+Detection matching metrics are averaged per image and shared across methods.
+
+| Mean precision | Mean recall | Mean missed holds | Mean extra detections |
+| ---: | ---: | ---: | ---: |
+| 0.8699 | 0.9925 | 0.21 | 4.50 |
+
+## Figures
+
+![Grouping ARI comparison](results/figures/grouping_ari_comparison.png)
+
+![hold grouping across color representations](results/figures/grouping_comparison.png)
+
+![Example of ARI across tested K-values](results/figures/ari_vs_k_example.png)
+
+## Failure Case Examples
+
+![Failure case 1](results/failure-examples/incorrect-grouping.png)
+
+In this CIELAB overlay for `ground-truth/route_subset/`, group G2 includes green, black, and brown holds.
+
+![Failure case 2](results/failure-examples/incorrect-grouping2.png)
+
+In the above screenshot of the route viewer, a gray hold is grouped with purple holds.
+
+![Failure case 3](results/failure-examples/tags_detected.png)
+The above image is from running notebook 02 on `personal-pics/`. The directory contains images we collected on our own and are not from the ClimbingHoldDetection dataset. Since the images in ClimbingHoldDetection did not include route tags but our images did, the model incorrectly identified those tags as holds. 
+
+# AI Usage
