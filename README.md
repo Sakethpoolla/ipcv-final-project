@@ -77,3 +77,4 @@ In the above screenshot of the route viewer, a gray hold is grouped with purple 
 The above image is from running notebook 02 on `personal-pics/`. The directory contains images we collected on our own and are not from the ClimbingHoldDetection dataset. Since the images in ClimbingHoldDetection did not include route tags but our images did, the model incorrectly identified those tags as holds. 
 
 # AI Usage
+AI was used throughout the project to assist in planning, coding, evaluation, and iteration. It helped us identify the appropriate stages of our project and how to divide it into data preprocessing, fine-tuning, detection, and grouping. Afterwards it was used to create the three notebooks. Based on evaluation results, AI was also helpful in giving pointers on how to adjust parameters to get closer to our validation criteria. 
