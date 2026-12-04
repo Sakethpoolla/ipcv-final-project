@@ -3,6 +3,8 @@ This project aims to help colorblind climbers identify routes by detecting holds
 
 Notebook 01 uses the local single-class `climbing_holds_final/` dataset to fine-tune and evaluate YOLOv8n. The project's dataset reference is [ClimbingHoldDetection on Roboflow](https://universe.roboflow.com/patrick-4jkja/climbingholddetection-5pem8).
 
+[Link to our Final Project Report video](https://docs.google.com/videos/d/16kJ8tN1E3qTBRmpXQyKyg7mkeujPvUwc97MfResnjsM/play?usp=sharing)
+
 # Setup and Run Instructions
 Install dependencies with `uv sync`
 
