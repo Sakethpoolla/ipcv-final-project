@@ -6,8 +6,6 @@ Notebook 01 uses the local single-class `climbing_holds_final/` dataset to fine-
 # Setup and Run Instructions
 Install dependencies with `uv sync`
 
-Run the notebooks from the repository root using the project Python environment.
-
 Run `01_train_detector.ipynb` to validate a checkpoint and evaluate it on the test split by default. Set `RUN_TRAINING = True` to fine-tune YOLOv8n or `RUN_TEST = False` to skip test evaluation. This notebook is NOT required to run the following notebooks.
 
 Run `02_detect_holds.ipynb` to load a checkpoint, detect holds, and export boxes, image hashes, settings, and overlays to `artifacts/detections/<RUN_NAME>/`. Notebook 03 can reuse an existing detection export if the run name is the same.
